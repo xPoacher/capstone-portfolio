@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LEVIS KINYUA | Capstone Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -15,53 +15,116 @@
             }
         }
     </script>
+    <style>
+        /* Dynamic scroll-reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Subtle animated background glow */
+        .hero-glow {
+            background: radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.14), transparent 50%);
+        }
+    </style>
 </head>
-<body class="bg-darkBg text-slate-300 font-sans antialiased">
+<body class="bg-darkBg text-slate-300 font-sans antialiased overflow-x-hidden">
 
     <!-- Navigation -->
-    <nav class="bg-primary border-b border-slate-700 fixed w-full z-10 top-0">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="bg-primary/85 backdrop-blur-md border-b border-slate-700/70 fixed w-full z-50 top-0 transition-all duration-300">
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
             <div class="flex items-center justify-between h-16">
-                <div class="flex-shrink-0 text-white font-bold text-xl tracking-wider">
-                    LEVIS KINYUA<span class="text-secondary">.</span>
+                <a href="#profile" class="flex-shrink-0 text-white font-extrabold text-xl tracking-wider hover:text-secondary transition">
+                    LEVIS KINYUA<span class="text-secondary"></span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="#profile" class="hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-sm font-medium transition">Profile</a>
+                    <a href="#resumes" class="hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-sm font-medium transition">Resumes & Bio</a>
+                    <a href="#innovation" class="hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-sm font-medium transition">Innovation</a>
+                    <a href="#culture-society" class="hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-sm font-medium transition">Culture & Society</a>
+                    <a href="#socials" class="hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-sm font-medium transition">Online Presence</a>
                 </div>
-                <div class="hidden md:flex space-x-4">
-                    <a href="#profile" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Profile</a>
-                    <a href="#resumes" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Resumes & Bio</a>
-                    <a href="#innovation" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Innovation</a>
-                    <a href="#culture-society" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Culture & Society</a>
-                    <a href="#socials" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Online Presence</a>
-                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
             </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-t border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#profile" class="block hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-base font-medium">Profile</a>
+            <a href="#resumes" class="block hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-base font-medium">Resumes & Bio</a>
+            <a href="#innovation" class="block hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-base font-medium">Innovation</a>
+            <a href="#culture-society" class="block hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-base font-medium">Culture & Society</a>
+            <a href="#socials" class="block hover:text-secondary hover:bg-slate-800/60 px-3 py-2 rounded-md text-base font-medium">Online Presence</a>
         </div>
     </nav>
 
-    <!-- Header Section -->
-    <section id="profile" class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-slate-800">
-        <div class="text-center md:text-left md:flex items-center justify-between">
-            <div class="md:w-2/3">
-                <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">
-                    IGS 4202: Capstone <span class="text-secondary">Portfolio</span>
+    <!-- Header / Hero Section -->
+    <section id="profile" class="hero-glow pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-8 lg:px-12 w-full max-w-[1440px] mx-auto border-b border-slate-800/80">
+        <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-10 lg:gap-16">
+            
+            <!-- Left Text -->
+            <div class="md:w-2/3 text-center md:text-left">
+                <span class="inline-block bg-secondary/10 text-secondary border border-secondary/30 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+                    Dedan Kimathi University of Technology
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 leading-tight">
+                    IGS 4202: Capstone <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-emerald-400">Portfolio</span>
                 </h1>
-                <p class="text-lg text-slate-400 mb-6 leading-relaxed">
-                    BSc Information Technology, Dedan Kimathi University of Technology. This multimedia self-portrait encompasses an autobiographical assessment, technical innovation in agricultural logistics (AgriTrack), and comprehensive analyses of African culture (Mwethya) and modern societal challenges (Food Security & The Digital Divide).
+                <p class="text-base sm:text-lg text-slate-400 mb-8 leading-relaxed max-w-2xl mx-auto md:mx-0">
+                    BSc Information Technology. This multimedia self-portrait encompasses an autobiographical assessment, technical innovation in agricultural logistics (<strong class="text-slate-200">AgriTrack</strong>), and comprehensive analyses of African culture (<strong class="text-slate-200">Mwethya</strong>) and modern societal challenges (<strong class="text-slate-200">Food Security & The Digital Divide</strong>).
                 </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#resumes" class="bg-secondary text-darkBg font-bold px-6 py-3 rounded-lg hover:bg-sky-300 transition shadow-lg shadow-secondary/20">
+                        Explore Deliverables
+                    </a>
+                    <a href="#socials" class="bg-slate-800/80 text-white border border-slate-700 font-medium px-6 py-3 rounded-lg hover:border-secondary hover:text-secondary transition">
+                        Connect Online
+                    </a>
+                </div>
             </div>
+
+            <!-- Right Profile Picture & Registration Number -->
+            <div class="md:w-1/3 flex flex-col items-center">
+                <div class="relative group">
+                    <div class="absolute -inset-1.5 bg-gradient-to-tr from-secondary to-emerald-400 rounded-full blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
+                    <div class="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border-4 border-primary bg-slate-800 shadow-2xl">
+                        <!-- Save your portrait photo at public/images/profile.jpg -->
+                        <img src="public/images/profile.jpg" alt="Levis Kinyua" class="w-full h-full object-cover object-center transition duration-500 group-hover:scale-105">
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <p class="text-white font-semibold tracking-wide">Levis Kinyua</p>
+                    <p class="inline-block mt-1 text-xs font-mono text-secondary bg-primary/90 border border-slate-700/80 px-3 py-1 rounded-full">
+                        C025-01-2238/2023
+                    </p>
+                </div>
+            </div>
+
         </div>
     </section>
 
     <!-- Section 1: Resumes & Autobiography -->
-    <section id="resumes" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">I. Professional Identity & Autobiography</h2>
+    <section id="resumes" class="py-16 sm:py-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 reveal">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">I. Professional Identity & Autobiography</h2>
         
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             <!-- English Resume Preview -->
-            <div class="bg-primary p-4 rounded-xl border border-slate-700 flex flex-col h-[500px]">
+            <div class="bg-primary/90 p-5 rounded-xl border border-slate-700/80 hover:border-secondary/60 hover:-translate-y-1 transition-all duration-300 shadow-lg flex flex-col h-[55vh] min-h-[420px]">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-red-400 mr-2"></i> English Resume</h3>
-                    <a href="public/resumes/resume_english.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1 rounded transition">Full Screen</a>
+                    <a href="public/resumes/resume_english.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1.5 rounded transition">Full Screen</a>
                 </div>
-                <object data="public/resumes/resume_english.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900 border border-slate-700">
+                <object data="public/resumes/resume_english.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/80">
                     <div class="flex flex-col items-center justify-center h-full p-4 text-center">
                         <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
                         <p class="text-sm text-slate-400">Preview not supported.</p>
@@ -71,12 +134,12 @@
             </div>
 
             <!-- Kiswahili Resume Preview -->
-            <div class="bg-primary p-4 rounded-xl border border-slate-700 flex flex-col h-[500px]">
+            <div class="bg-primary/90 p-5 rounded-xl border border-slate-700/80 hover:border-secondary/60 hover:-translate-y-1 transition-all duration-300 shadow-lg flex flex-col h-[55vh] min-h-[420px]">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-red-400 mr-2"></i> Kiswahili Resume</h3>
-                    <a href="public/resumes/resume_kiswahili.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1 rounded transition">Full Screen</a>
+                    <a href="public/resumes/resume_kiswahili.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1.5 rounded transition">Full Screen</a>
                 </div>
-                <object data="public/resumes/resume_kiswahili.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900 border border-slate-700">
+                <object data="public/resumes/resume_kiswahili.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/80">
                     <div class="flex flex-col items-center justify-center h-full p-4 text-center">
                         <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
                         <p class="text-sm text-slate-400">Preview not supported.</p>
@@ -86,12 +149,12 @@
             </div>
 
             <!-- Indigenous Resume Preview -->
-            <div class="bg-primary p-4 rounded-xl border border-slate-700 flex flex-col h-[500px]">
+            <div class="bg-primary/90 p-5 rounded-xl border border-slate-700/80 hover:border-secondary/60 hover:-translate-y-1 transition-all duration-300 shadow-lg flex flex-col h-[55vh] min-h-[420px] md:col-span-2 lg:col-span-1">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-file-pdf text-red-400 mr-2"></i> Kikuyu Resume</h3>
-                    <a href="public/resumes/resume_kikuyu.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1 rounded transition">Full Screen</a>
+                    <a href="public/resumes/resume_kikuyu.pdf" target="_blank" class="text-xs bg-slate-800 hover:bg-secondary hover:text-darkBg font-semibold text-white px-3 py-1.5 rounded transition">Full Screen</a>
                 </div>
-                <object data="public/resumes/resume_kikuyu.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900 border border-slate-700">
+                <object data="public/resumes/resume_kikuyu.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/80">
                     <div class="flex flex-col items-center justify-center h-full p-4 text-center">
                         <i class="fa-solid fa-file-pdf text-4xl text-slate-600 mb-2"></i>
                         <p class="text-sm text-slate-400">Preview not supported.</p>
@@ -101,14 +164,14 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <!-- Essay Preview -->
-            <div class="bg-darkBg rounded-xl border border-slate-700 p-6 shadow-xl flex flex-col h-[600px]">
+            <div class="bg-darkBg rounded-xl border border-slate-700/80 hover:border-secondary/60 transition-all duration-300 p-6 shadow-xl flex flex-col h-[65vh] min-h-[500px]">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-xl font-bold text-white">Autobiographical Essay (20-30 Pages)</h3>
-                    <a href="public/essays/Levis_Murithi_Autobiography.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-3 py-1 rounded hover:bg-sky-400 transition">View Full PDF</a>
+                    <h3 class="text-lg sm:text-xl font-bold text-white">Autobiographical Essay (20-30 Pages)</h3>
+                    <a href="public/essays/Levis_Murithi_Autobiography.pdf" target="_blank" class="text-xs sm:text-sm bg-secondary text-darkBg font-bold px-3 py-1.5 rounded hover:bg-sky-300 transition">View Full PDF</a>
                 </div>
-                <object data="public/essays/Levis_Murithi_Autobiography.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900 border border-slate-700">
+                <object data="public/essays/Levis_Murithi_Autobiography.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/80">
                     <div class="flex flex-col items-center justify-center h-full text-center">
                         <p class="text-slate-400 mb-2">Your browser blocks inline previews.</p>
                         <a href="public/essays/Levis_Murithi_Autobiography.pdf" class="text-secondary hover:underline font-bold">Open Essay</a>
@@ -117,12 +180,12 @@
             </div>
             
             <!-- Presentation Preview -->
-            <div class="bg-darkBg rounded-xl border border-slate-700 p-6 shadow-xl flex flex-col h-[600px]">
+            <div class="bg-darkBg rounded-xl border border-slate-700/80 hover:border-secondary/60 transition-all duration-300 p-6 shadow-xl flex flex-col h-[65vh] min-h-[500px]">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-xl font-bold text-white">Autobiography Presentation</h3>
-                    <a href="public/presentations/Autobiography_Presentation.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-3 py-1 rounded hover:bg-sky-400 transition">View Full PDF</a>
+                    <h3 class="text-lg sm:text-xl font-bold text-white">Autobiography Presentation</h3>
+                    <a href="public/presentations/Autobiography_Presentation.pdf" target="_blank" class="text-xs sm:text-sm bg-secondary text-darkBg font-bold px-3 py-1.5 rounded hover:bg-sky-300 transition">View Full PDF</a>
                 </div>
-                <object data="public/presentations/Autobiography_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900 border border-slate-700">
+                <object data="public/presentations/Autobiography_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/80">
                     <div class="flex flex-col items-center justify-center h-full text-center">
                         <p class="text-slate-400 mb-2">Your browser blocks inline previews.</p>
                         <a href="public/presentations/Autobiography_Presentation.pdf" class="text-secondary hover:underline font-bold">Open Slides</a>
@@ -133,15 +196,15 @@
     </section>
 
     <!-- Section 2: Invention / Innovation -->
-    <section id="innovation" class="py-16 bg-primary border-y border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">II. IT Innovation: AgriTrack Architecture</h2>
+    <section id="innovation" class="py-16 sm:py-20 bg-primary/60 border-y border-slate-800/80 reveal">
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">II. IT Innovation: AgriTrack Architecture</h2>
             
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 <!-- Video Player -->
-                <div class="bg-darkBg rounded-xl border border-slate-700 p-6 shadow-xl">
+                <div class="bg-darkBg rounded-xl border border-slate-700/80 hover:border-secondary/60 transition p-6 shadow-xl">
                     <h3 class="text-xl font-bold text-white mb-4">20-Minute Innovation Video</h3>
-                    <video controls class="w-full rounded border border-slate-700 outline-none bg-black">
+                    <video controls class="w-full aspect-video rounded-lg border border-slate-700 outline-none bg-black shadow-inner">
                         <source src="public/videos/innovation-video.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -149,20 +212,20 @@
                 
                 <!-- Presentations & Abstracts Previews -->
                 <div class="space-y-6">
-                    <div class="bg-darkBg rounded-xl border border-slate-700 p-4 shadow-xl h-[280px] flex flex-col">
-                        <div class="flex justify-between items-center mb-2">
+                    <div class="bg-darkBg rounded-xl border border-slate-700/80 hover:border-secondary/60 transition p-5 shadow-xl h-[32vh] min-h-[260px] flex flex-col">
+                        <div class="flex justify-between items-center mb-3">
                             <h3 class="font-bold text-white">Innovation Presentation</h3>
-                            <a href="public/presentations/AgriTrack_Innovation_Presentation.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                            <a href="public/presentations/AgriTrack_Innovation_Presentation.pdf" target="_blank" class="text-xs text-secondary hover:underline font-semibold">Full Screen</a>
                         </div>
-                        <object data="public/presentations/AgriTrack_Innovation_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900"></object>
+                        <object data="public/presentations/AgriTrack_Innovation_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/50"></object>
                     </div>
                     
-                    <div class="bg-darkBg rounded-xl border border-slate-700 p-4 shadow-xl h-[280px] flex flex-col">
-                        <div class="flex justify-between items-center mb-2">
+                    <div class="bg-darkBg rounded-xl border border-slate-700/80 hover:border-secondary/60 transition p-5 shadow-xl h-[32vh] min-h-[260px] flex flex-col">
+                        <div class="flex justify-between items-center mb-3">
                             <h3 class="font-bold text-white">Trilingual Abstracts</h3>
-                            <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                            <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline font-semibold">Full Screen</a>
                         </div>
-                        <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900"></object>
+                        <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/50"></object>
                     </div>
                 </div>
             </div>
@@ -170,63 +233,63 @@
     </section>
 
     <!-- Section 3: Culture & Modern Society -->
-    <section id="culture-society" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">III. African Culture, Gender & Society</h2>
+    <section id="culture-society" class="py-16 sm:py-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 reveal">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-10 border-l-4 border-secondary pl-4">III. African Culture, Gender & Society</h2>
         
         <!-- African Culture Block -->
-        <div class="bg-primary rounded-xl border border-slate-700 p-6 shadow-xl mb-10">
-            <h3 class="text-2xl font-bold text-white mb-4">Mwethya & Open-Source Software</h3>
+        <div class="bg-primary/90 rounded-xl border border-slate-700/80 hover:border-secondary/50 transition p-6 shadow-xl mb-10">
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-6">Mwethya & Open-Source Software</h3>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-1">
-                    <h4 class="text-sm font-bold text-slate-300 mb-2">20-Minute Video</h4>
-                    <video controls class="w-full rounded border border-slate-700 outline-none bg-black h-48">
+                <div class="flex flex-col">
+                    <h4 class="text-sm font-bold text-slate-300 mb-3">20-Minute Video</h4>
+                    <video controls class="w-full aspect-video rounded-lg border border-slate-700 outline-none bg-black flex-grow">
                         <source src="public/videos/culture-video.mp4" type="video/mp4">
                     </video>
                 </div>
-                <div class="h-56 flex flex-col">
-                    <div class="flex justify-between items-center mb-2">
+                <div class="h-[34vh] min-h-[260px] flex flex-col">
+                    <div class="flex justify-between items-center mb-3">
                         <h4 class="text-sm font-bold text-slate-300">Trilingual Abstracts</h4>
-                        <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Open</a>
+                        <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline font-semibold">Open</a>
                     </div>
-                    <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900"></object>
+                    <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/50"></object>
                 </div>
-                <div class="h-56 flex flex-col">
-                    <div class="flex justify-between items-center mb-2">
+                <div class="h-[34vh] min-h-[260px] flex flex-col">
+                    <div class="flex justify-between items-center mb-3">
                         <h4 class="text-sm font-bold text-slate-300">Specialization Presentation</h4>
-                        <a href="public/presentations/African_Culture_IT_Presentation.pdf" target="_blank" class="text-xs text-secondary hover:underline">Open</a>
+                        <a href="public/presentations/African_Culture_IT_Presentation.pdf" target="_blank" class="text-xs text-secondary hover:underline font-semibold">Open</a>
                     </div>
-                    <object data="public/presentations/African_Culture_IT_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900"></object>
+                    <object data="public/presentations/African_Culture_IT_Presentation.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/50"></object>
                 </div>
             </div>
         </div>
 
         <!-- Modern Society Challenge Block -->
-        <div class="bg-primary rounded-xl border border-slate-700 p-6 shadow-xl mb-10">
-            <h3 class="text-2xl font-bold text-white mb-4">Modern Society Challenges: Food Security</h3>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-primary/90 rounded-xl border border-slate-700/80 hover:border-secondary/50 transition p-6 shadow-xl mb-10">
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-6">Modern Society Challenges: Food Security</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                 <div>
-                    <h4 class="text-sm font-bold text-slate-300 mb-2">20-Minute Video</h4>
-                    <video controls class="w-full rounded border border-slate-700 outline-none bg-black h-[250px]">
+                    <h4 class="text-sm font-bold text-slate-300 mb-3">20-Minute Video</h4>
+                    <video controls class="w-full aspect-video rounded-lg border border-slate-700 outline-none bg-black">
                         <source src="public/videos/society-challenge-video.mp4" type="video/mp4">
                     </video>
                 </div>
-                <div class="h-[280px] flex flex-col">
-                    <div class="flex justify-between items-center mb-2">
+                <div class="h-[38vh] min-h-[280px] flex flex-col">
+                    <div class="flex justify-between items-center mb-3">
                         <h4 class="text-sm font-bold text-slate-300">Trilingual Abstracts</h4>
-                        <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline">Full Screen</a>
+                        <a href="public/abstracts/Video_Scripts_and_Abstracts.pdf" target="_blank" class="text-xs text-secondary hover:underline font-semibold">Full Screen</a>
                     </div>
-                    <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900"></object>
+                    <object data="public/abstracts/Video_Scripts_and_Abstracts.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/50"></object>
                 </div>
             </div>
         </div>
 
         <!-- Photographic Essay Preview -->
-        <div class="bg-darkBg rounded-xl border border-slate-700 p-6 shadow-xl flex flex-col h-[700px]">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-camera text-secondary mr-2"></i> Photographic Essay: The Digital Divide</h3>
-                <a href="public/essays/Photographic_Essay_Digital_Divide-v2.pdf" target="_blank" class="text-sm bg-secondary text-darkBg font-bold px-4 py-2 rounded hover:bg-sky-400 transition">View Full Screen</a>
+        <div class="bg-darkBg rounded-xl border border-slate-700/80 hover:border-secondary/50 transition p-6 shadow-xl flex flex-col h-[75vh] min-h-[550px]">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                <h3 class="text-lg sm:text-xl font-bold text-white"><i class="fa-solid fa-camera text-secondary mr-2"></i> Photographic Essay: The Digital Divide</h3>
+                <a href="public/essays/Photographic_Essay_Digital_Divide-v2.pdf" target="_blank" class="text-xs sm:text-sm bg-secondary text-darkBg font-bold px-4 py-2 rounded hover:bg-sky-300 transition">View Full Screen</a>
             </div>
-            <object data="public/essays/Photographic_Essay_Digital_Divide-v2.pdf" type="application/pdf" class="w-full flex-grow rounded bg-slate-900 border border-slate-700">
+            <object data="public/essays/Photographic_Essay_Digital_Divide-v2.pdf" type="application/pdf" class="w-full flex-grow rounded-lg bg-slate-900 border border-slate-700/80">
                 <div class="flex flex-col items-center justify-center h-full text-center">
                     <p class="text-slate-400 mb-2">Your browser blocks inline previews.</p>
                     <a href="public/essays/Photographic_Essay_Digital_Divide-v2.pdf" class="text-secondary hover:underline font-bold">Download Photographic Essay</a>
@@ -236,38 +299,80 @@
     </section>
 
     <!-- Section 4: Professional Online Presence -->
-    <section id="socials" class="py-16 bg-primary border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold text-white mb-4">IV. Professional Online Presence</h2>
-            <p class="text-slate-400 mb-10">Evidence of professionally relevant digital footprint across five platforms.</p>
+    <section id="socials" class="py-16 sm:py-20 bg-primary/60 border-t border-slate-800/80 reveal">
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 text-center">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">IV. Professional Online Presence</h2>
+            <p class="text-slate-400 mb-10 max-w-xl mx-auto">Evidence of professionally relevant digital footprint across five platforms.</p>
             
-            <div class="flex flex-wrap justify-center gap-6">
-                <a href="https://linkedin.com/in/levis-murithi" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-lg hover:border-secondary transition">
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                <a href="https://linkedin.com/in/levis-murithi" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-xl hover:border-secondary hover:-translate-y-1 transition-all duration-300 shadow-md">
                     <i class="fa-brands fa-linkedin text-3xl text-[#0077b5] mr-3"></i>
-                    <span class="font-bold">LinkedIn</span>
+                    <span class="font-bold text-white">LinkedIn</span>
                 </a>
-                <a href="https://github.com/xPoacher" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-lg hover:border-secondary transition">
+                <a href="https://github.com/xPoacher" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-xl hover:border-secondary hover:-translate-y-1 transition-all duration-300 shadow-md">
                     <i class="fa-brands fa-github text-3xl text-white mr-3"></i>
-                    <span class="font-bold">GitHub</span>
+                    <span class="font-bold text-white">GitHub</span>
                 </a>
-                <a href="https://x.com/eneru_l" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-lg hover:border-secondary transition">
+                <a href="https://x.com/eneru_l" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-xl hover:border-secondary hover:-translate-y-1 transition-all duration-300 shadow-md">
                     <i class="fa-brands fa-x-twitter text-3xl text-white mr-3"></i>
-                    <span class="font-bold">X (Twitter)</span>
+                    <span class="font-bold text-white">X (Twitter)</span>
                 </a>
-                <a href="https://wa.me/x_levi" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-lg hover:border-secondary transition">
+                <a href="https://wa.me/x_levi" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-xl hover:border-secondary hover:-translate-y-1 transition-all duration-300 shadow-md">
                     <i class="fa-brands fa-whatsapp text-3xl text-[#25D366] mr-3"></i>
-                    <span class="font-bold">WhatsApp Business</span>
+                    <span class="font-bold text-white">WhatsApp Business</span>
                 </a>
-                <a href="https://youtube.com/@wwin_l" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-lg hover:border-secondary transition">
+                <a href="https://youtube.com/@wwin_l" target="_blank" class="flex items-center bg-darkBg border border-slate-700 px-6 py-4 rounded-xl hover:border-secondary hover:-translate-y-1 transition-all duration-300 shadow-md">
                     <i class="fa-brands fa-youtube text-3xl text-[#FF0000] mr-3"></i>
-                    <span class="font-bold">YouTube</span>
+                    <span class="font-bold text-white">YouTube</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <footer class="bg-darkBg py-8 text-center border-t border-slate-800">
+    <footer class="bg-darkBg py-8 text-center border-t border-slate-800/80">
         <p class="text-slate-500 text-sm">Capstone Project Documentation. All deliverables prepared by Levis Kinyua Murithi.</p>
     </footer>
+
+    <!-- Floating Back-to-Top Button -->
+    <button id="scroll-top" class="fixed bottom-6 right-6 bg-secondary text-darkBg w-11 h-11 rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-sky-300 z-50">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Dynamic UI JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Reveal Observer
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+        // Scroll-to-Top Visibility
+        const scrollTopBtn = document.getElementById('scroll-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 </body>
 </html>
